@@ -1,0 +1,100 @@
+ /* доданий мною стиль згідно завдання */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: radial-gradient(
+        ellipse at top,
+        #253953,
+        #0b1220 65%
+    );
+    background-attachment: fixed;
+}
+ /* ДОДАНО ШІ */
+ /* body {
+    margin: 0;
+    background-color: #0b1220;
+    color: #e8edf4;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+} */
+header, footer {
+    text-align: center;
+    background-color: #131f30;
+    padding: 28px 16px;
+}
+
+/* доданий мною стиль згідно завдання  */
+header {
+    background: linear-gradient(
+        120deg, #4f88d7, #65356f, #00275f
+    );
+    padding: 42px 16px;
+}
+
+h1 {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 0 22px #20ccff;
+}
+ /* ДОДАНО ШІ */
+/* header { border-bottom: 3px solid #ff9848; }
+h1 { color: #ffad62; font-size: 42px; margin: 0; } */
+h2 { color: #ffad62; }
+header p { color: #aabbd0; }
+a { color: #8ed9ef; }
+a:hover { color: #ffad62; }
+
+/* доданий мною стиль згідно завдання  */
+nav {
+    margin-top: 24px;
+}
+
+nav a {
+    display: inline-block;
+    margin: 4px;
+    padding: 8px 16px;
+    border: 1px solid #54728c;
+    border-radius: 24px;
+    text-decoration: none;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+nav a:hover, nav a:focus-visible {
+    background-color: #ffad62;
+    color: #101826;
+}
+ /* ДОДАНО ШІ */
+/* nav a { margin: 0 8px; } */
+main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+
+/* доданий мною стиль згідно завдання  */
+img {
+    box-sizing: border-box;
+    border: 1px solid #54728c;
+    box-shadow: 0 0 28px rgba(255, 152, 72, 0.20);
+}
+ /* ДОДАНО ШІ */
+/* img { width: 100%; height: auto; display: block; border-radius: 12px; } */
+section {
+    background-color: #131f30;
+    margin: 20px 0;
+    padding: 18px 24px;
+    border-radius: 12px;
+    border: 1px solid #30445b;
+    color: #8ed9ef;
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #405269; padding: 10px; text-align: left; }
+th { background-color: #ffad62; color: #101826; }
+tbody tr:nth-child(even) { background-color: #1b2c40; }
+li {
+    margin-bottom: 8px;
+}
+footer { border-top: 1px solid #30445b; }
+@media (max-width: 600px) {
+    h1 { font-size: 30px; }
+    section { padding: 12px; }
+    th, td { padding: 6px; font-size: 13px; }
+}

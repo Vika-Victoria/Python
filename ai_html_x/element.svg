@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390">
+<defs><radialGradient id="space"><stop stop-color="#25465e"/><stop offset="1" stop-color="#080e1c"/></radialGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffe3a0"/><stop offset="1" stop-color="#e96b24"/></linearGradient></defs>
+<rect width="1000" height="390" fill="url(#space)"/>
+<g fill="#fff" opacity=".7"><circle cx="55" cy="65" r="2"/><circle cx="145" cy="250" r="2"/><circle cx="900" cy="42" r="2"/><circle cx="810" cy="310" r="2"/><circle cx="650" cy="32" r="1.5"/><circle cx="340" cy="300" r="2"/><circle cx="250" cy="50" r="1.5"/><circle cx="960" cy="240" r="2"/></g>
+<g fill="none" stroke="#4d8ba2" opacity=".5"><circle cx="500" cy="180" r="146"/><circle cx="500" cy="180" r="130"/><path d="M80 180H920M500 15V340" stroke-dasharray="4 10"/></g>
+<g transform="translate(500 180)"><path d="M0 -103 98 -32 61 83 -61 83 -98 -32Z" fill="#101e2f" stroke="url(#gold)" stroke-width="5"/><path d="M0 -103 0 0 98 -32M0 0 61 83M0 0 -61 83M0 0 -98 -32" stroke="#f4a45e" stroke-width="2" fill="none"/><circle r="35" fill="#ff9b43" opacity=".2"/><path d="M0 -30 9 -9 30 0 9 9 0 30 -9 9 -30 0 -9 -9Z" fill="#ffe3a0"/></g>
+<g font-family="Arial,sans-serif" font-size="20" text-anchor="middle" fill="#f4eadb"><text x="175" y="126">ЗЕМЛЯ</text><text x="175" y="253">ВОДА</text><text x="825" y="126">ВОГОНЬ</text><text x="825" y="253">ПОВІТРЯ</text></g>
+<g fill="none" stroke-width="4"><path d="M150 94h50m-43 -10h36m-29 -10h22" stroke="#c9ae78"/><path d="M150 215q12 -15 25 0t25 0m-50 10q12 -15 25 0t25 0" stroke="#62c8f4"/><path d="M825 56q-28 35 0 44q28 -9 0 -44Z" stroke="#ff9854"/><path d="M798 211h46q15 -18 -5 -18m-42 29h35q20 18 30 0" stroke="#c2e6e9"/></g>
+<text x="500" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" letter-spacing="5" fill="#ffbf76">П’ЯТИЙ ЕЛЕМЕНТ</text>
+</svg>
