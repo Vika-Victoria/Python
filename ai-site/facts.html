@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цікаві факти — П’ятий елемент</title>
+    <!-- ДОДАНО ШІ: Bootstrap CSS через CDN, без JavaScript -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ДОДАНО ШІ: локальні стилі сторінки (бонус домашнього завдання) */
+        main { min-height: 50vh; }
+        section { scroll-margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <header class="site-header py-4 py-md-5">
+      <div class="container">
+        <p class="eyebrow small">CINEMA / 1997 / SCI-FI</p>
+        <h1>Цікаві факти</h1>
+        <p>1997 • Наукова фантастика • Пригоди</p>
+        <!-- ЗМІНЕНО ШІ: спільне меню з переходами між HTML-сторінками -->
+        <nav class="d-flex flex-wrap gap-2" aria-label="Головна навігація">
+            <a class="btn btn-outline-dark" href="index.html">Головна</a>
+            <a class="btn btn-outline-dark" href="story.html">Сюжет</a>
+            <a class="btn btn-outline-dark" href="characters.html">Герої</a>
+            <a class="btn btn-danger active" href="facts.html" aria-current="page">Цікаві факти</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container py-4 py-md-5">
+        <!-- ДОДАНО ШІ: окрема сторінка фактів і картки стихій -->
+        <section id="facts" class="p-4">
+<h2>Цікаві факти</h2>
+<ul class="mb-0">
+<li class="mb-2">Костюми для фільму створив Жан-Поль Готьє.</li>
+<li class="mb-2">Музику написав композитор Ерік Серра.</li>
+<li class="mb-2">Чотири стихії — земля, вода, вогонь і повітря.</li>
+</ul>
+</section>
+        <section class="mt-4"><h2>Чотири стихії</h2><div class="row row-cols-2 row-cols-lg-4 g-3"><div class="col"><article class="card h-100"><div class="card-body"><h3 class="h4">Земля</h3><p>Одна з чотирьох стихій.</p></div></article></div><div class="col"><article class="card h-100"><div class="card-body"><h3 class="h4">Вода</h3><p>Одна з чотирьох стихій.</p></div></article></div><div class="col"><article class="card h-100"><div class="card-body"><h3 class="h4">Вогонь</h3><p>Одна з чотирьох стихій.</p></div></article></div><div class="col"><article class="card h-100"><div class="card-body"><h3 class="h4">Повітря</h3><p>Одна з чотирьох стихій.</p></div></article></div></div></section>
+        <section class="editorial p-4 mt-4"><h2>Ілюстрація</h2><img class="img-fluid movie-image w-100" alt="Стилізована ілюстрація п’яти елементів на тлі космосу" src="element.svg"/></section>
+    </main>
+    <footer class="container-fluid py-4 mt-5">
+<p>Детальніше: <a href="https://www.imdb.com/title/tt0119116/" rel="noopener noreferrer" target="_blank">П’ятий елемент на IMDb</a></p>
+<p>Навчальний HTML-проєкт.</p>
+</footer>
+</body>
+</html>

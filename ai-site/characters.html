@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Головні герої — П’ятий елемент</title>
+    <!-- ДОДАНО ШІ: Bootstrap CSS через CDN, без JavaScript -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ДОДАНО ШІ: локальні стилі сторінки (бонус домашнього завдання) */
+        main { min-height: 50vh; }
+        section { scroll-margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <header class="site-header py-4 py-md-5">
+      <div class="container">
+        <p class="eyebrow small">CINEMA / 1997 / SCI-FI</p>
+        <h1>Головні герої</h1>
+        <p>1997 • Наукова фантастика • Пригоди</p>
+        <!-- ЗМІНЕНО ШІ: спільне меню з переходами між HTML-сторінками -->
+        <nav class="d-flex flex-wrap gap-2" aria-label="Головна навігація">
+            <a class="btn btn-outline-dark" href="index.html">Головна</a>
+            <a class="btn btn-outline-dark" href="story.html">Сюжет</a>
+            <a class="btn btn-danger active" href="characters.html" aria-current="page">Герої</a>
+            <a class="btn btn-outline-dark" href="facts.html">Цікаві факти</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container py-4 py-md-5">
+        <!-- ДОДАНО ШІ: картки персонажів Bootstrap -->
+        <section class="mb-4"><h2>Знайомство з героями</h2><div class="row row-cols-1 row-cols-md-2 g-4"><div class="col"><article class="card h-100"><div class="card-body"><p class="eyebrow small">01 / ПЕРСОНАЖ</p><h3 class="h4">Корбен Даллас</h3><p class="fw-bold">Брюс Вілліс</p><p>Колишній військовий, який працює таксистом і стає учасником порятунку світу.</p></div></article></div><div class="col"><article class="card h-100"><div class="card-body"><p class="eyebrow small">02 / ПЕРСОНАЖ</p><h3 class="h4">Лілу</h3><p class="fw-bold">Мілла Йовович</p><p>Загадкова героїня, від якої залежить доля людства.</p></div></article></div><div class="col"><article class="card h-100"><div class="card-body"><p class="eyebrow small">03 / ПЕРСОНАЖ</p><h3 class="h4">Жан-Батист Зорг</h3><p class="fw-bold">Гері Олдмен</p><p>Антагоніст, який перешкоджає героям.</p></div></article></div><div class="col"><article class="card h-100"><div class="card-body"><p class="eyebrow small">04 / ПЕРСОНАЖ</p><h3 class="h4">Рубі Род</h3><p class="fw-bold">Кріс Такер</p><p>Ексцентричний радіоведучий, який опиняється в центрі пригод.</p></div></article></div></div></section>
+        <section id="characters" class="editorial p-3 p-md-4">
+<h2>Головні герої</h2>
+<div class="table-responsive"><table class="table table-striped table-hover align-middle">
+<thead class="table-dark">
+<tr><th>Персонаж</th><th>Актор</th><th>Роль у сюжеті</th></tr>
+</thead>
+<tbody>
+<tr><td>Корбен Даллас</td><td>Брюс Вілліс</td><td>Таксист і колишній військовий</td></tr>
+<tr><td>Лілу</td><td>Мілла Йовович</td><td>П’ятий елемент</td></tr>
+<tr><td>Жан-Батист Зорг</td><td>Гері Олдмен</td><td>Антагоніст</td></tr>
+<tr><td>Рубі Род</td><td>Кріс Такер</td><td>Ексцентричний радіоведучий</td></tr>
+</tbody>
+</table></div>
+</section>
+    </main>
+    <footer class="container-fluid py-4 mt-5">
+<p>Детальніше: <a href="https://www.imdb.com/title/tt0119116/" rel="noopener noreferrer" target="_blank">П’ятий елемент на IMDb</a></p>
+<p>Навчальний HTML-проєкт.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,123 @@
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            background: #f5f0e6;
+            color: #222520;
+            font-family: Arial, sans-serif;
+            line-height: 1.65;
+        }
+        a { color: #a32e20; }
+        a:focus-visible { outline: 3px solid #a32e20; outline-offset: 5px; }
+
+        /* ЗМІНЕНО ШІ: шапка у стилі кінопостера, велика типографіка */
+        header {
+            padding: 64px max(6vw, 24px) 34px;
+            border-top: 12px solid #b93624;
+            border-bottom: 2px solid #222520;
+            background: #f5f0e6;
+        }
+        header::before {
+            content: "CINEMA / 1997 / SCI-FI";
+            display: block;
+            color: #a32e20;
+            font: bold 13px Arial, sans-serif;
+            letter-spacing: 4px;
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(42px, 8vw, 112px);
+            line-height: 1.02;
+            letter-spacing: -0.055em;
+            margin: 0;
+            color: #222520;
+        }
+        header p { font-size: 16px; margin: 20px 0; }
+
+        /* ЗМІНЕНО ШІ: прямокутне меню замість неонових кнопок */
+        nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: #a32e20; }
+        nav a {
+            background: #222520;
+            color: #fff8ec;
+            padding: 9px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background-color .2s;
+        }
+        nav a:hover, nav a:focus-visible { background: #a32e20; }
+
+        /* ЗМІНЕНО ШІ: журнальна композиція CSS Grid, ілюстрація поруч із сюжетом */
+        main {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 40px max(4vw, 20px) 64px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+            gap: 30px;
+            align-items: start;
+        }
+        main > img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            object-fit: contain;
+            background: #101e2f;
+            border: 8px solid #222520;
+        }
+        section { min-width: 0; scroll-margin-top: 24px; }
+        section:target { outline: 2px solid #b93624; outline-offset: 5px; }
+        h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(25px, 3vw, 39px);
+            line-height: 1.15;
+            margin: 0 0 20px;
+        }
+        #story { border-top: 7px solid #b93624; padding: 20px 0 0; }
+        #story h2::before, #characters h2::before, #facts h2::before {
+            display: block;
+            font: bold 13px Arial, sans-serif;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        #story h2::before { content: "01 / СЮЖЕТ"; color: #a32e20; }
+        #characters h2::before { content: "02 / АКТОРСЬКИЙ СКЛАД"; color: #a32e20; }
+        #facts h2::before { content: "03 / ЗА КАДРОМ"; color: #fff2d9; }
+        #story p { margin: 0 0 16px; }
+
+        /* ЗМІНЕНО ШІ: таблиця в редакційному стилі з горизонтальними лініями */
+        #characters { grid-column: 1 / -1; background: #fffdf8; padding: 30px; border-top: 2px solid #222520; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid #c8c0b2; overflow-wrap: anywhere; }
+        th { background: #222520; color: #fff8ec; font-size: 13px; letter-spacing: .04em; }
+        td:first-child { font-weight: bold; }
+        tbody tr:nth-child(even) { background: #f5f0e6; }
+        tbody tr:hover { background: #f9dfc9; }
+
+        /* ЗМІНЕНО ШІ: контрастний червоний блок фактів із нумерацією CSS */
+        #facts { grid-column: 1 / -1; background: #a32e20; color: #fff8ec; padding: 32px; }
+        #facts ul { list-style: none; padding: 0; margin: 0; counter-reset: fact; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+        #facts li { counter-increment: fact; border-top: 1px solid #f2b69f; padding-top: 14px; }
+        #facts li::before { content: "0" counter(fact); display: block; font: bold 36px Georgia, serif; color: #ffdaab; margin-bottom: 8px; }
+
+        /* ЗМІНЕНО ШІ: нижня частина у стилі титрів */
+        footer { background: #222520; color: #fff8ec; padding: 24px max(6vw, 24px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+        footer p { margin: 0; }
+        footer a { color: #ffdaab; text-underline-offset: 4px; }
+        footer a:focus-visible { outline-color: #ffdaab; }
+
+        /* ДОДАНО ШІ: адаптивна композиція та підтримка зменшеного руху */
+        @media (max-width: 760px) {
+            header { padding-top: 38px; }
+            main { grid-template-columns: 1fr; gap: 22px; padding-top: 24px; }
+            main > img { height: auto; min-height: 0; }
+            #characters, #facts { padding: 18px; }
+            #facts ul { grid-template-columns: 1fr; }
+            th, td { padding: 9px 6px; font-size: 13px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            nav a { transition: none; }
+        }
