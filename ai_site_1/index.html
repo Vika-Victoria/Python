@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Головна | Кав’ярня</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+body{--bg:linear-gradient(135deg,#fce4ff,#d5f8ff);--panel:#fff;--text:#26143d;--accent:#8b00cc;--label:#a00090;--muted:#68547c;--field:#faf5ff;--ok:#008754;--bad:#c91845;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;color-scheme:light}
+body.dark{--bg:radial-gradient(circle at 10% 20%,#391063,transparent 45%),radial-gradient(circle at 90% 80%,#073b60,transparent 45%),#090914;--panel:#130c25;--text:#fff;--accent:#00f5ff;--label:#ff70e8;--muted:#b9a8d9;--field:#0d0b1c;--ok:#00ff9d;--bad:#ff5577;color-scheme:dark}
+main{flex:1}
+.navbar,footer{background:var(--panel);color:var(--muted);border-bottom:2px solid #ff00cc}
+.navbar-brand,h1,h2{color:var(--accent);font-weight:800}
+.navbar-brand:hover,.navbar-nav .nav-link:hover,.navbar-nav .nav-link.active{color:var(--label)}
+.navbar-nav .nav-link{color:var(--muted)}
+.card{background:var(--panel);color:var(--text);border:2px solid #b026ff;border-radius:20px;box-shadow:0 0 25px #b026ff55}
+.form-label{color:var(--label);font-weight:600}
+.form-control{background:var(--field);color:var(--text);border:1px solid #b026ff;padding:12px;border-radius:10px}
+.form-control:focus{background:var(--field);color:var(--text);border-color:var(--accent);box-shadow:0 0 12px #b026ff66}
+.form-control::placeholder,.form-text,.subtitle{color:var(--muted)}
+.form-control[required]:user-valid{border-color:var(--ok)}
+.form-control:user-invalid,.form-check-input:user-invalid{border-color:var(--bad);box-shadow:0 0 10px #ff336655}
+.validation-error{display:none;color:var(--bad);font-size:.85rem}
+.form-control:user-invalid~.validation-error,.form-check-input:user-invalid~.validation-error{display:block}
+.btn-neon{background:linear-gradient(110deg,#8b00cc,#c00091,#0058d6);color:white;border:0;padding:14px 24px;border-radius:12px;font-weight:700;box-shadow:0 0 15px #ff00cc55}
+.btn-neon:hover{color:white;box-shadow:0 0 25px #ff00cc88}
+.btn-theme{color:var(--accent);border:2px solid var(--accent);border-radius:25px}
+.btn-theme:hover{background:var(--accent);color:var(--panel)}
+.big-icon{font-size:4rem;color:var(--accent)}
+.message{border:2px solid var(--ok);border-radius:15px;padding:30px;text-align:center}
+.message h2,.message .big-icon{color:var(--ok)}
+#scrollTopBtn{position:fixed;bottom:25px;right:25px;width:55px;height:55px;border-radius:50%;background:linear-gradient(135deg,#8b00cc,#d000a5);color:white;border:2px solid #ff70e8;box-shadow:0 0 15px #ff00cc88;z-index:1000;font-size:24px}
+footer{border-bottom:0;border-top:1px solid var(--accent)}
+.hero{padding:70px 24px}
+.menu-card{min-height:180px}
+textarea{resize:vertical}
+@media(max-width:576px){h1{font-size:1.7rem}
+#scrollTopBtn{width:45px;height:45px;bottom:15px;right:15px}
+}
+
+</style>
+</head>
+<body>
+<nav class="navbar">
+<div class="container d-flex flex-wrap justify-content-between">
+<a class="navbar-brand" href="index.html">
+<i class="bi bi-cup-hot">
+</i> Кав’ярня</a>
+<ul class="navbar-nav flex-row flex-wrap gap-3">
+<li class="nav-item">
+<a class="nav-link active" href="index.html" aria-current="page">Головна</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="booking.html" >Бронювання</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="registration.html" >Реєстрація</a>
+</li>
+</ul>
+</div>
+</nav>
+<div class="container d-flex justify-content-end mt-3">
+<button id="btnClick" type="button" class="btn btn-theme" aria-pressed="false">Темна тема</button>
+</div>
+<main class="container py-5">
+<section class="card hero text-center mb-5">
+<i class="bi bi-cup-hot big-icon" aria-hidden="true">
+</i>
+<h1 class="display-5">Кав’ярня</h1>
+<p class="lead subtitle">Ароматна кава, смачні десерти та затишні зустрічі.</p>
+<div class="d-flex flex-wrap justify-content-center gap-3">
+<a class="btn btn-neon" href="booking.html">Забронювати столик</a>
+<a class="btn btn-theme" href="registration.html">Реєстрація</a>
+</div>
+</section>
+<section class="mb-5">
+<h2 class="text-center mb-4">Наше меню</h2>
+<div class="row g-4">
+<div class="col-md-4">
+<article class="card menu-card p-4 text-center">
+<i class="bi bi-cup-hot big-icon" aria-hidden="true">
+</i>
+<h3>Еспресо</h3>
+<p>Насичений смак та аромат.</p>
+</article>
+</div>
+<div class="col-md-4">
+<article class="card menu-card p-4 text-center">
+<i class="bi bi-cup big-icon" aria-hidden="true">
+</i>
+<h3>Капучино</h3>
+<p>Кава з ніжною молочною пінкою.</p>
+</article>
+</div>
+<div class="col-md-4">
+<article class="card menu-card p-4 text-center">
+<i class="bi bi-cake2 big-icon" aria-hidden="true">
+</i>
+<h3>Десерти</h3>
+<p>Солодке доповнення до кави.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="card p-5 text-center mb-5">
+<h2>Завітайте до нас</h2>
+<p>Графік роботи: 08:00–22:00.</p>
+<div>
+<a class="btn btn-neon" href="booking.html">Обрати дату зустрічі</a>
+</div>
+</section>
+</main>
+<button id="scrollTopBtn" type="button" hidden aria-label="Вверх" title="Вверх">
+<i class="bi bi-arrow-up">
+</i>
+</button>
+<footer class="text-center py-4">Кав’ярня. Усі права захищені.</footer>
+<script>
+// Перемикання теми та її збереження
+const btn = document.querySelector('#btnClick');
+function updateTheme() {
+    const dark = document.body.classList.contains('dark');
+    btn.textContent = dark ? 'Світла тема' : 'Темна тема';
+    btn.setAttribute('aria-pressed', String(dark));
+}
+try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark'); } catch (error) { /* Тема працює і без сховища. */ }
+updateTheme();
+btn.addEventListener('click', function() {
+    document.body.classList.toggle('dark');
+    try { localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light'); } catch (error) {}
+    updateTheme();
+});
+// Кнопка Вверх
+const scrollTopBtn = document.querySelector('#scrollTopBtn');
+function updateScrollButton() { scrollTopBtn.hidden = window.scrollY <= 200; }
+function scrollToTop() { window.scrollTo({top:0, behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+window.addEventListener('scroll', updateScrollButton);
+scrollTopBtn.addEventListener('click', scrollToTop);
+updateScrollButton();
+
+</script>
+</body>
+</html>

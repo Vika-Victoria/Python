@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Реєстрація | Кав’ярня</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+body{--bg:linear-gradient(135deg,#fce4ff,#d5f8ff);--panel:#fff;--text:#26143d;--accent:#8b00cc;--label:#a00090;--muted:#68547c;--field:#faf5ff;--ok:#008754;--bad:#c91845;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;color-scheme:light}
+body.dark{--bg:radial-gradient(circle at 10% 20%,#391063,transparent 45%),radial-gradient(circle at 90% 80%,#073b60,transparent 45%),#090914;--panel:#130c25;--text:#fff;--accent:#00f5ff;--label:#ff70e8;--muted:#b9a8d9;--field:#0d0b1c;--ok:#00ff9d;--bad:#ff5577;color-scheme:dark}
+main{flex:1}
+.navbar,footer{background:var(--panel);color:var(--muted);border-bottom:2px solid #ff00cc}
+.navbar-brand,h1,h2{color:var(--accent);font-weight:800}
+.navbar-brand:hover,.navbar-nav .nav-link:hover,.navbar-nav .nav-link.active{color:var(--label)}
+.navbar-nav .nav-link{color:var(--muted)}
+.card{background:var(--panel);color:var(--text);border:2px solid #b026ff;border-radius:20px;box-shadow:0 0 25px #b026ff55}
+.form-label{color:var(--label);font-weight:600}
+.form-control{background:var(--field);color:var(--text);border:1px solid #b026ff;padding:12px;border-radius:10px}
+.form-control:focus{background:var(--field);color:var(--text);border-color:var(--accent);box-shadow:0 0 12px #b026ff66}
+.form-control::placeholder,.form-text,.subtitle{color:var(--muted)}
+.form-control[required]:user-valid{border-color:var(--ok)}
+.form-control:user-invalid,.form-check-input:user-invalid{border-color:var(--bad);box-shadow:0 0 10px #ff336655}
+.validation-error{display:none;color:var(--bad);font-size:.85rem}
+.form-control:user-invalid~.validation-error,.form-check-input:user-invalid~.validation-error{display:block}
+.btn-neon{background:linear-gradient(110deg,#8b00cc,#c00091,#0058d6);color:white;border:0;padding:14px 24px;border-radius:12px;font-weight:700;box-shadow:0 0 15px #ff00cc55}
+.btn-neon:hover{color:white;box-shadow:0 0 25px #ff00cc88}
+.btn-theme{color:var(--accent);border:2px solid var(--accent);border-radius:25px}
+.btn-theme:hover{background:var(--accent);color:var(--panel)}
+.big-icon{font-size:4rem;color:var(--accent)}
+.message{border:2px solid var(--ok);border-radius:15px;padding:30px;text-align:center}
+.message h2,.message .big-icon{color:var(--ok)}
+#scrollTopBtn{position:fixed;bottom:25px;right:25px;width:55px;height:55px;border-radius:50%;background:linear-gradient(135deg,#8b00cc,#d000a5);color:white;border:2px solid #ff70e8;box-shadow:0 0 15px #ff00cc88;z-index:1000;font-size:24px}
+footer{border-bottom:0;border-top:1px solid var(--accent)}
+.hero{padding:70px 24px}
+.menu-card{min-height:180px}
+textarea{resize:vertical}
+@media(max-width:576px){h1{font-size:1.7rem}
+#scrollTopBtn{width:45px;height:45px;bottom:15px;right:15px}
+}
+
+</style>
+</head>
+<body>
+<nav class="navbar">
+<div class="container d-flex flex-wrap justify-content-between">
+<a class="navbar-brand" href="index.html">
+<i class="bi bi-cup-hot">
+</i> Кав’ярня</a>
+<ul class="navbar-nav flex-row flex-wrap gap-3">
+<li class="nav-item">
+<a class="nav-link" href="index.html" >Головна</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="booking.html" >Бронювання</a>
+</li>
+<li class="nav-item">
+<a class="nav-link active" href="registration.html" aria-current="page">Реєстрація</a>
+</li>
+</ul>
+</div>
+</nav>
+<div class="container d-flex justify-content-end mt-3">
+<button id="btnClick" type="button" class="btn btn-theme" aria-pressed="false">Темна тема</button>
+</div>
+<main class="container py-5">
+<div class="row justify-content-center">
+<div class="col-lg-8">
+<section class="card p-4 p-md-5">
+<div class="text-center mb-4">
+<i class="bi bi-person-circle big-icon" aria-hidden="true">
+</i>
+<h1>Реєстрація</h1>
+</div>
+<form id="registrationForm" method="post">
+<div class="row g-3">
+<div class="col-md-6">
+<label for="firstName" class="form-label">Ім’я</label>
+<input type="text" id="firstName" name="first_name" class="form-control" minlength="2" maxlength="50" pattern="[\p{L}]+(?:['’\-][\p{L}]+)*" autocomplete="given-name" required>
+<div class="validation-error">Перевірте поле «Ім’я».</div>
+</div>
+<div class="col-md-6">
+<label for="lastName" class="form-label">Прізвище</label>
+<input type="text" id="lastName" name="last_name" class="form-control" minlength="2" maxlength="50" pattern="[\p{L}]+(?:['’\-][\p{L}]+)*" autocomplete="family-name" required>
+<div class="validation-error">Перевірте поле «Прізвище».</div>
+</div>
+<div class="col-md-6">
+<label for="phone" class="form-label">Телефон</label>
+<input type="tel" id="phone" name="phone" class="form-control" pattern="\+380[0-9]{9}" maxlength="13" placeholder="+380501234567" autocomplete="tel" required>
+<div class="form-text">Формат: +380501234567</div>
+<div class="validation-error">Перевірте поле «Телефон».</div>
+</div>
+<div class="col-md-6">
+<label for="email" class="form-label">Електронна пошта</label>
+<input type="email" id="email" name="email" class="form-control" maxlength="254" autocomplete="email" required>
+<div class="validation-error">Перевірте поле «Електронна пошта».</div>
+</div>
+<div class="col-12">
+<label for="password" class="form-label">Пароль</label>
+<input type="password" id="password" name="password" class="form-control" minlength="8" maxlength="128" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,128}" autocomplete="new-password" required>
+<div class="form-text">Мінімум 8 символів, велика та мала латинські літери, цифра.</div>
+<div class="validation-error">Перевірте поле «Пароль».</div>
+</div>
+<div class="col-12">
+<label for="confirmPassword" class="form-label">Підтвердження пароля</label>
+<input type="password" id="confirmPassword" name="password_confirmation" class="form-control" minlength="8" maxlength="128" autocomplete="new-password" required>
+<div class="validation-error">Перевірте поле «Підтвердження пароля».</div>
+</div>
+<div class="col-12 form-check ms-2">
+<input class="form-check-input" type="checkbox" id="agreement" name="agreement" value="1" required>
+<label class="form-check-label" for="agreement">Я погоджуюся з правилами сайту та обробкою персональних даних.</label>
+<div class="validation-error">Підтвердьте згоду.</div>
+</div>
+<div class="col-12 d-grid">
+<button class="btn btn-neon" type="submit">Зареєструватися</button>
+</div>
+</div>
+</form>
+<div id="registrationMessage" class="message d-none" role="status" tabindex="-1">
+<i class="bi bi-check-circle big-icon" aria-hidden="true">
+</i>
+<h2>Дякуємо!</h2>
+<p id="messageText">
+</p>
+<p class="form-text">Це демонстраційна форма. Дані не надсилаються на сервер.</p>
+<a href="index.html" class="btn btn-neon">На головну</a> <button id="againBtn" type="button" class="btn btn-theme">Заповнити знову</button>
+</div>
+</section>
+</div>
+</div>
+</main>
+<button id="scrollTopBtn" type="button" hidden aria-label="Вверх" title="Вверх">
+<i class="bi bi-arrow-up">
+</i>
+</button>
+<footer class="text-center py-4">Кав’ярня. Усі права захищені.</footer>
+<script>
+// Перемикання теми та її збереження
+const btn = document.querySelector('#btnClick');
+function updateTheme() {
+    const dark = document.body.classList.contains('dark');
+    btn.textContent = dark ? 'Світла тема' : 'Темна тема';
+    btn.setAttribute('aria-pressed', String(dark));
+}
+try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark'); } catch (error) { /* Тема працює і без сховища. */ }
+updateTheme();
+btn.addEventListener('click', function() {
+    document.body.classList.toggle('dark');
+    try { localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light'); } catch (error) {}
+    updateTheme();
+});
+// Кнопка Вверх
+const scrollTopBtn = document.querySelector('#scrollTopBtn');
+function updateScrollButton() { scrollTopBtn.hidden = window.scrollY <= 200; }
+function scrollToTop() { window.scrollTo({top:0, behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+window.addEventListener('scroll', updateScrollButton);
+scrollTopBtn.addEventListener('click', scrollToTop);
+updateScrollButton();
+// Перевірка збігу паролів
+const password = document.querySelector('#password');
+const confirmPassword = document.querySelector('#confirmPassword');
+function validatePasswords() { confirmPassword.setCustomValidity(password.value === confirmPassword.value ? '' : 'Паролі не збігаються!'); }
+password.addEventListener('input', validatePasswords);
+confirmPassword.addEventListener('input', validatePasswords);
+const registrationForm = document.querySelector('#registrationForm');
+const registrationMessage = document.querySelector('#registrationMessage');
+registrationForm.addEventListener('submit', function(event){
+ event.preventDefault(); validatePasswords(); if (!registrationForm.reportValidity()) return;
+ const name = document.querySelector('#firstName').value;
+ document.querySelector('#messageText').textContent = `Дякуємо, ${name}! Форму реєстрації успішно заповнено.`;
+ registrationForm.reset(); validatePasswords(); registrationForm.classList.add('d-none'); registrationMessage.classList.remove('d-none'); registrationMessage.focus(); scrollToTop();
+});
+document.querySelector('#againBtn').addEventListener('click', function(){registrationMessage.classList.add('d-none'); registrationForm.classList.remove('d-none'); document.querySelector('#firstName').focus();});
+</script>
+</body>
+</html>

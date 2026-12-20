@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бронювання | Кав’ярня</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+body{--bg:linear-gradient(135deg,#fce4ff,#d5f8ff);--panel:#fff;--text:#26143d;--accent:#8b00cc;--label:#a00090;--muted:#68547c;--field:#faf5ff;--ok:#008754;--bad:#c91845;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;color-scheme:light}
+body.dark{--bg:radial-gradient(circle at 10% 20%,#391063,transparent 45%),radial-gradient(circle at 90% 80%,#073b60,transparent 45%),#090914;--panel:#130c25;--text:#fff;--accent:#00f5ff;--label:#ff70e8;--muted:#b9a8d9;--field:#0d0b1c;--ok:#00ff9d;--bad:#ff5577;color-scheme:dark}
+main{flex:1}
+.navbar,footer{background:var(--panel);color:var(--muted);border-bottom:2px solid #ff00cc}
+.navbar-brand,h1,h2{color:var(--accent);font-weight:800}
+.navbar-brand:hover,.navbar-nav .nav-link:hover,.navbar-nav .nav-link.active{color:var(--label)}
+.navbar-nav .nav-link{color:var(--muted)}
+.card{background:var(--panel);color:var(--text);border:2px solid #b026ff;border-radius:20px;box-shadow:0 0 25px #b026ff55}
+.form-label{color:var(--label);font-weight:600}
+.form-control{background:var(--field);color:var(--text);border:1px solid #b026ff;padding:12px;border-radius:10px}
+.form-control:focus{background:var(--field);color:var(--text);border-color:var(--accent);box-shadow:0 0 12px #b026ff66}
+.form-control::placeholder,.form-text,.subtitle{color:var(--muted)}
+.form-control[required]:user-valid{border-color:var(--ok)}
+.form-control:user-invalid,.form-check-input:user-invalid{border-color:var(--bad);box-shadow:0 0 10px #ff336655}
+.validation-error{display:none;color:var(--bad);font-size:.85rem}
+.form-control:user-invalid~.validation-error,.form-check-input:user-invalid~.validation-error{display:block}
+.btn-neon{background:linear-gradient(110deg,#8b00cc,#c00091,#0058d6);color:white;border:0;padding:14px 24px;border-radius:12px;font-weight:700;box-shadow:0 0 15px #ff00cc55}
+.btn-neon:hover{color:white;box-shadow:0 0 25px #ff00cc88}
+.btn-theme{color:var(--accent);border:2px solid var(--accent);border-radius:25px}
+.btn-theme:hover{background:var(--accent);color:var(--panel)}
+.big-icon{font-size:4rem;color:var(--accent)}
+.message{border:2px solid var(--ok);border-radius:15px;padding:30px;text-align:center}
+.message h2,.message .big-icon{color:var(--ok)}
+#scrollTopBtn{position:fixed;bottom:25px;right:25px;width:55px;height:55px;border-radius:50%;background:linear-gradient(135deg,#8b00cc,#d000a5);color:white;border:2px solid #ff70e8;box-shadow:0 0 15px #ff00cc88;z-index:1000;font-size:24px}
+footer{border-bottom:0;border-top:1px solid var(--accent)}
+.hero{padding:70px 24px}
+.menu-card{min-height:180px}
+textarea{resize:vertical}
+@media(max-width:576px){h1{font-size:1.7rem}
+#scrollTopBtn{width:45px;height:45px;bottom:15px;right:15px}
+}
+
+</style>
+</head>
+<body>
+<nav class="navbar">
+<div class="container d-flex flex-wrap justify-content-between">
+<a class="navbar-brand" href="index.html">
+<i class="bi bi-cup-hot">
+</i> Кав’ярня</a>
+<ul class="navbar-nav flex-row flex-wrap gap-3">
+<li class="nav-item">
+<a class="nav-link" href="index.html" >Головна</a>
+</li>
+<li class="nav-item">
+<a class="nav-link active" href="booking.html" aria-current="page">Бронювання</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="registration.html" >Реєстрація</a>
+</li>
+</ul>
+</div>
+</nav>
+<div class="container d-flex justify-content-end mt-3">
+<button id="btnClick" type="button" class="btn btn-theme" aria-pressed="false">Темна тема</button>
+</div>
+<main class="container py-5">
+<div class="row justify-content-center">
+<div class="col-lg-8">
+<section class="card p-4 p-md-5">
+<div class="text-center mb-4">
+<i class="bi bi-calendar-check big-icon" aria-hidden="true">
+</i>
+<h1>Бронювання столика</h1>
+</div>
+<form id="bookingForm" method="post">
+<div class="row g-3">
+<div class="col-12">
+<label for="name" class="form-label">Ваше ім’я</label>
+<input type="text" id="name" name="name" class="form-control" minlength="2" maxlength="50" pattern="[\p{L}]+(?:['’\-][\p{L}]+)*" autocomplete="given-name" required>
+<div class="validation-error">Перевірте поле «Ваше ім’я».</div>
+</div>
+<div class="col-md-6">
+<label for="phone" class="form-label">Телефон</label>
+<input type="tel" id="phone" name="phone" class="form-control" pattern="\+380[0-9]{9}" maxlength="13" placeholder="+380501234567" autocomplete="tel" required>
+<div class="form-text">Формат: +380501234567</div>
+<div class="validation-error">Перевірте поле «Телефон».</div>
+</div>
+<div class="col-md-6">
+<label for="email" class="form-label">Електронна пошта</label>
+<input type="email" id="email" name="email" class="form-control" maxlength="254" autocomplete="email" required>
+<div class="validation-error">Перевірте поле «Електронна пошта».</div>
+</div>
+<div class="col-md-6">
+<label for="date" class="form-label">Дата бронювання</label>
+<input type="date" id="date" name="date" class="form-control"  required>
+<div class="validation-error">Перевірте поле «Дата бронювання».</div>
+</div>
+<div class="col-md-6">
+<label for="time" class="form-label">Час бронювання</label>
+<input type="time" id="time" name="time" class="form-control" min="08:00" max="22:00" required>
+<div class="form-text">08:00–22:00</div>
+<div class="validation-error">Перевірте поле «Час бронювання».</div>
+</div>
+<div class="col-12">
+<label for="guests" class="form-label">Кількість гостей</label>
+<input type="number" id="guests" name="guests" class="form-control" min="1" max="20" step="1" value="2" required>
+<div class="form-text">Від 1 до 20 гостей</div>
+<div class="validation-error">Перевірте поле «Кількість гостей».</div>
+</div>
+<div class="col-12">
+<label for="wishes" class="form-label">Побажання (необов’язково)</label>
+<textarea id="wishes" name="wishes" class="form-control" rows="4" maxlength="500">
+</textarea>
+</div>
+<div class="col-12 form-check ms-2">
+<input class="form-check-input" type="checkbox" id="agreement" name="agreement" value="1" required>
+<label class="form-check-label" for="agreement">Я погоджуюся з правилами сайту та обробкою персональних даних.</label>
+<div class="validation-error">Підтвердьте згоду.</div>
+</div>
+<div class="col-12 d-grid">
+<button class="btn btn-neon" type="submit">Забронювати столик</button>
+</div>
+</div>
+</form>
+<div id="bookingMessage" class="message d-none" role="status" tabindex="-1">
+<i class="bi bi-check-circle big-icon" aria-hidden="true">
+</i>
+<h2>Дякуємо!</h2>
+<p id="messageText">
+</p>
+<p class="form-text">Це демонстраційна форма. Дані не надсилаються на сервер.</p>
+<a href="index.html" class="btn btn-neon">На головну</a> <button id="againBtn" type="button" class="btn btn-theme">Заповнити знову</button>
+</div>
+</section>
+</div>
+</div>
+</main>
+<button id="scrollTopBtn" type="button" hidden aria-label="Вверх" title="Вверх">
+<i class="bi bi-arrow-up">
+</i>
+</button>
+<footer class="text-center py-4">Кав’ярня. Усі права захищені.</footer>
+<script>
+// Перемикання теми та її збереження
+const btn = document.querySelector('#btnClick');
+function updateTheme() {
+    const dark = document.body.classList.contains('dark');
+    btn.textContent = dark ? 'Світла тема' : 'Темна тема';
+    btn.setAttribute('aria-pressed', String(dark));
+}
+try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark'); } catch (error) { /* Тема працює і без сховища. */ }
+updateTheme();
+btn.addEventListener('click', function() {
+    document.body.classList.toggle('dark');
+    try { localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light'); } catch (error) {}
+    updateTheme();
+});
+// Кнопка Вверх
+const scrollTopBtn = document.querySelector('#scrollTopBtn');
+function updateScrollButton() { scrollTopBtn.hidden = window.scrollY <= 200; }
+function scrollToTop() { window.scrollTo({top:0, behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+window.addEventListener('scroll', updateScrollButton);
+scrollTopBtn.addEventListener('click', scrollToTop);
+updateScrollButton();
+// Забороняємо минулі дати
+const dateInput = document.querySelector('#date');
+function setMinDate() {
+ const now = new Date();
+ dateInput.min = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+}
+setMinDate();
+const bookingForm = document.querySelector('#bookingForm');
+const bookingMessage = document.querySelector('#bookingMessage');
+function showBookingMessage(event) {
+ event.preventDefault();
+ setMinDate();
+ if (!bookingForm.reportValidity()) return;
+ const name = document.querySelector('#name').value;
+ const date = dateInput.value.split('-').reverse().join('.');
+ document.querySelector('#messageText').textContent = `Дякуємо, ${name}! Чекаємо на вас ${date}.`;
+ bookingForm.reset();
+ bookingForm.classList.add('d-none');
+ bookingMessage.classList.remove('d-none');
+ bookingMessage.focus();
+ scrollToTop();
+}
+bookingForm.addEventListener('submit', showBookingMessage);
+document.querySelector('#againBtn').addEventListener('click', function(){
+ bookingMessage.classList.add('d-none'); bookingForm.classList.remove('d-none'); setMinDate(); document.querySelector('#name').focus();
+});
+</script>
+</body>
+</html>
