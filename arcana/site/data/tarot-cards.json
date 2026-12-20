@@ -1,0 +1,66 @@
+[
+  {
+    "id": "fool",
+    "slug": "fool",
+    "name": "Блазень",
+    "arcana": "major",
+    "suit": null,
+    "description": "Старший аркан. Редакційний опис готується."
+  },
+  {
+    "id": "magician",
+    "slug": "magician",
+    "name": "Маг",
+    "arcana": "major",
+    "suit": null,
+    "description": "Старший аркан. Редакційний опис готується."
+  },
+  {
+    "id": "priestess",
+    "slug": "priestess",
+    "name": "Верховна Жриця",
+    "arcana": "major",
+    "suit": null,
+    "description": "Старший аркан. Редакційний опис готується."
+  },
+  {
+    "id": "empress",
+    "slug": "empress",
+    "name": "Імператриця",
+    "arcana": "major",
+    "suit": null,
+    "description": "Старший аркан. Редакційний опис готується."
+  },
+  {
+    "id": "emperor",
+    "slug": "emperor",
+    "name": "Імператор",
+    "arcana": "major",
+    "suit": null,
+    "description": "Старший аркан. Редакційний опис готується."
+  },
+  {
+    "id": "moon",
+    "slug": "moon",
+    "name": "Місяць",
+    "arcana": "major",
+    "suit": null,
+    "description": "Старший аркан. Редакційний опис готується."
+  },
+  {
+    "id": "sun",
+    "slug": "sun",
+    "name": "Сонце",
+    "arcana": "major",
+    "suit": null,
+    "description": "Старший аркан. Редакційний опис готується."
+  },
+  {
+    "id": "star",
+    "slug": "star",
+    "name": "Зірка",
+    "arcana": "major",
+    "suit": null,
+    "description": "Старший аркан. Редакційний опис готується."
+  }
+]

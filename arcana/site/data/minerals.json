@@ -1,0 +1,23 @@
+[
+  {
+    "id": "amethyst",
+    "slug": "amethyst",
+    "name": "Аметист",
+    "group": "quartz",
+    "description": "Демонстраційна картка мінералу. Характеристики уточнюються."
+  },
+  {
+    "id": "rose-quartz",
+    "slug": "rose-quartz",
+    "name": "Рожевий кварц",
+    "group": "quartz",
+    "description": "Демонстраційна картка мінералу. Характеристики уточнюються."
+  },
+  {
+    "id": "obsidian",
+    "slug": "obsidian",
+    "name": "Обсидіан",
+    "group": "other",
+    "description": "Демонстраційна картка мінералу. Характеристики уточнюються."
+  }
+]
