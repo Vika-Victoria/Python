@@ -1,0 +1,381 @@
+ /* Основний фон сторінки */
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #ffffff;
+            background:
+                radial-gradient(circle at 10% 20%, #391063, transparent 40%),
+                radial-gradient(circle at 90% 80%, #073b60, transparent 40%),
+                #090914;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* Навігаційне меню */
+        .navbar {
+            background: #100b20;
+            border-bottom: 2px solid #ff00cc;
+            box-shadow: 0 0 20px #ff00cc66;
+        }
+
+        .navbar-brand {
+            color: #00f5ff;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px #00f5ff;
+        }
+
+        .navbar-brand:hover {
+            color: #ff70e8;
+        }
+
+        .nav-link {
+            color: #d8c9ff;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: #ff70e8;
+            text-shadow: 0 0 10px #ff00cc;
+        }
+
+        /* Контейнер форми */
+        .card {
+            background: #130c25;
+            color: #ffffff;
+            border: 2px solid #b026ff;
+            border-radius: 20px;
+            box-shadow:
+                0 0 15px #b026ff,
+                0 0 45px #b026ff44;
+        }
+
+        /* Іконка користувача */
+        .registration-icon {
+            font-size: 65px;
+            color: #00f5ff;
+            text-shadow: 0 0 15px #00f5ff;
+        }
+
+        /* Заголовок */
+        h1 {
+            color: #00f5ff;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow:
+                0 0 10px #00f5ff,
+                0 0 25px #00f5ff88;
+        }
+
+        .subtitle {
+            color: #b9a8d9;
+            font-size: 15px;
+        }
+
+        /* Підписи полів */
+        .form-label {
+            color: #ff70e8;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Поля введення */
+        .form-control {
+            background: #0d0b1c;
+            color: #ffffff;
+            border: 1px solid #7546b8;
+            border-radius: 10px;
+            padding: 12px 15px;
+            color-scheme: dark;
+            transition: 0.3s ease;
+        }
+
+        .form-control::placeholder {
+            color: #9385ad;
+        }
+
+        .form-control:hover {
+            border-color: #ff00cc;
+            box-shadow: 0 0 10px #ff00cc44;
+        }
+
+        /* Активне поле */
+        .form-control:focus {
+            background: #15102a;
+            color: #ffffff;
+            border-color: #00f5ff;
+            box-shadow:
+                0 0 8px #00f5ff,
+                0 0 20px #00f5ff44;
+        }
+
+        /* Підказки під полями */
+        .form-text {
+            color: #b9a8d9;
+            font-size: 12px;
+        }
+
+        /* HTML-валідація: правильне значення */
+        .form-control:user-valid {
+            border-color: #00ff9d;
+            box-shadow: 0 0 12px #00ff9d66;
+        }
+
+        /* HTML-валідація: неправильне значення */
+        .form-control:user-invalid {
+            border-color: #ff3366;
+            box-shadow: 0 0 12px #ff336688;
+        }
+
+        /* Повідомлення про помилку */
+        .validation-error {
+            display: none;
+            color: #ff5577;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        /* Показ помилки без JavaScript */
+        .form-control:user-invalid ~ .validation-error {
+            display: block;
+        }
+
+        /* Прапорець згоди */
+        .form-check-input {
+            background-color: #15102a;
+            border: 1px solid #00f5ff;
+            cursor: pointer;
+        }
+
+        .form-check-input:checked {
+            background-color: #b026ff;
+            border-color: #b026ff;
+            box-shadow: 0 0 12px #b026ff;
+        }
+
+        .form-check-input:focus {
+            box-shadow: 0 0 10px #00f5ff;
+        }
+
+        .form-check-input:user-invalid {
+            border-color: #ff3366;
+            box-shadow: 0 0 10px #ff3366;
+        }
+
+        .form-check-input:user-invalid ~ .validation-error {
+            display: block;
+        }
+
+        .form-check-label {
+            color: #d8c9ff;
+            cursor: pointer;
+        }
+
+        /* Неонова кнопка реєстрації */
+        .btn-neon {
+            background: linear-gradient(
+                110deg,
+                #a600ff,
+                #e000a8,
+                #0058d6
+            );
+
+            background-size: 200% 200%;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px #ff00cc88;
+            animation: neon-gradient 5s ease infinite;
+            transition: 0.3s ease;
+        }
+
+        .btn-neon:hover {
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow:
+                0 0 20px #ff00cc,
+                0 0 40px #00f5ff88;
+        }
+
+        .btn-neon:active {
+            transform: scale(0.98);
+        }
+
+        .btn-neon:focus-visible {
+            outline: 2px solid #00f5ff;
+            outline-offset: 4px;
+        }
+
+        /* Анімація кнопки */
+        @keyframes neon-gradient {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Нижня частина сторінки */
+        footer {
+            background: #100b20;
+            color: #b9a8d9;
+            border-top: 1px solid #00f5ff;
+            box-shadow: 0 0 15px #00f5ff44;
+        }
+
+        /* Адаптація для мобільних пристроїв */
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 25px;
+            }
+
+            .registration-icon {
+                font-size: 50px;
+            }
+
+            .btn-neon {
+                font-size: 14px;
+            }
+        }
+
+        /* Вимкнення анімацій за потреби */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+
+
+
+/* Плавна зміна теми */
+body, .card, .navbar, footer, .form-control {
+    transition: background 0.4s, color 0.4s,
+                border-color 0.4s, box-shadow 0.4s;
+}
+
+/* Кнопка перемикання теми */
+.btn-theme {
+    background: transparent;
+    color: #00f5ff;
+    border: 2px solid #00f5ff;
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-weight: 600;
+    box-shadow: 0 0 15px #00f5ff66;
+}
+
+.btn-theme:hover {
+    background: #00f5ff;
+    color: #090914;
+    box-shadow: 0 0 25px #00f5ff;
+}
+
+/* Світла тема */
+body:not(.dark) {
+    background: linear-gradient(135deg, #fce4ff, #d5f8ff);
+    color: #26143d;
+}
+
+body:not(.dark) .navbar,
+body:not(.dark) footer {
+    background: #ffffff;
+    color: #5b347d;
+}
+
+body:not(.dark) .navbar-brand {
+    color: #8b00cc;
+    text-shadow: none;
+}
+
+body:not(.dark) .nav-link {
+    color: #5b347d;
+}
+
+body:not(.dark) .nav-link.active,
+body:not(.dark) .nav-link:hover {
+    color: #d000a5;
+    text-shadow: none;
+}
+
+body:not(.dark) .card {
+    background: #ffffff;
+    color: #26143d;
+    box-shadow: 0 0 25px #b026ff44;
+}
+
+body:not(.dark) h1,
+body:not(.dark) .registration-icon {
+    color: #8b00cc;
+    text-shadow: 0 0 15px #b026ff44;
+}
+
+body:not(.dark) .form-label {
+    color: #a00090;
+}
+
+body:not(.dark) .form-control {
+    background: #faf5ff;
+    color: #26143d;
+    color-scheme: light;
+}
+
+body:not(.dark) .form-control:focus {
+    background: #ffffff;
+    border-color: #b026ff;
+    box-shadow: 0 0 15px #b026ff66;
+}
+
+body:not(.dark) .form-control::placeholder {
+    color: #80708e;
+}
+
+body:not(.dark) .form-text,
+body:not(.dark) .subtitle,
+body:not(.dark) .form-check-label {
+    color: #68547c;
+}
+
+body:not(.dark) .form-check-input:not(:checked) {
+    background-color: #ffffff;
+    border-color: #8b00cc;
+}
+
+body:not(.dark) .btn-theme {
+    color: #8b00cc;
+    border-color: #b026ff;
+    box-shadow: 0 0 15px #b026ff44;
+}
+
+body:not(.dark) .btn-theme:hover {
+    background: #b026ff;
+    color: #ffffff;
+}
+
+body:not(.dark) .validation-error {
+    color: #c91845;
+}
+
+/* Валідація у світлій темі */
+body:not(.dark) .form-control:user-valid {
+    border-color: #009e65;
+    box-shadow: 0 0 12px #009e6566;
+}
+
+body:not(.dark) .form-control:user-invalid {
+    border-color: #ff3366;
+    box-shadow: 0 0 12px #ff336688;
+}        

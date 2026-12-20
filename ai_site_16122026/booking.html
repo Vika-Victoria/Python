@@ -1,0 +1,1048 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Бронювання столика | Кав’ярня</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+        /* =====================================
+           СВІТЛА ТЕМА
+           ===================================== */
+
+        body {
+            --page-bg: linear-gradient(135deg, #fce4ff, #d5f8ff);
+            --card-bg: #ffffff;
+            --nav-bg: #ffffff;
+            --text-color: #26143d;
+            --accent: #8b00cc;
+            --label-color: #a00090;
+            --secondary-color: #68547c;
+            --input-bg: #faf5ff;
+            --border-color: #b026ff;
+            --valid-color: #008754;
+            --invalid-color: #d92150;
+
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--page-bg);
+            color: var(--text-color);
+            color-scheme: light;
+        }
+
+        /* =====================================
+           ТЕМНА НЕОНОВА ТЕМА
+           ===================================== */
+
+        body.dark {
+            --page-bg:
+                radial-gradient(circle at 10% 20%, #391063, transparent 40%),
+                radial-gradient(circle at 90% 80%, #073b60, transparent 40%),
+                #090914;
+
+            --card-bg: #130c25;
+            --nav-bg: #100b20;
+            --text-color: #ffffff;
+            --accent: #00f5ff;
+            --label-color: #ff70e8;
+            --secondary-color: #b9a8d9;
+            --input-bg: #0d0b1c;
+            --border-color: #b026ff;
+            --valid-color: #00ff9d;
+            --invalid-color: #ff5577;
+
+            color-scheme: dark;
+        }
+
+        body, .card, .navbar, footer, .form-control {
+            transition: background 0.4s,
+                        color 0.4s,
+                        border-color 0.4s,
+                        box-shadow 0.4s;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* =====================================
+           НАВІГАЦІЙНЕ МЕНЮ
+           ===================================== */
+
+        .navbar {
+            background: var(--nav-bg);
+            border-bottom: 2px solid #ff00cc;
+            box-shadow: 0 0 20px #ff00cc55;
+        }
+
+        .navbar-brand {
+            color: var(--accent);
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px #b026ff55;
+        }
+
+        .navbar-brand:hover {
+            color: var(--label-color);
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--secondary-color);
+            transition: 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--label-color);
+            text-shadow: 0 0 10px #ff00cc55;
+        }
+
+        /* =====================================
+           КНОПКА ЗМІНИ ТЕМИ
+           ===================================== */
+
+        .btn-theme {
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: 600;
+            box-shadow: 0 0 15px #b026ff55;
+            transition: 0.3s;
+        }
+
+        .btn-theme:hover {
+            background: var(--accent);
+            color: var(--card-bg);
+        }
+
+        /* =====================================
+           КОНТЕЙНЕР ФОРМИ
+           ===================================== */
+
+        .card {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 0 30px #b026ff55;
+        }
+
+        .booking-icon {
+            font-size: 65px;
+            color: var(--accent);
+            text-shadow: 0 0 15px #b026ff88;
+        }
+
+        h1 {
+            color: var(--accent);
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px #b026ff55;
+        }
+
+        .subtitle {
+            color: var(--secondary-color);
+        }
+
+        /* =====================================
+           ПОЛЯ ФОРМИ
+           ===================================== */
+
+        .form-label {
+            color: var(--label-color);
+            font-weight: 600;
+        }
+
+        .form-control {
+            background: var(--input-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 15px;
+        }
+
+        .form-control::placeholder {
+            color: var(--secondary-color);
+            opacity: 0.8;
+        }
+
+        .form-control:hover {
+            border-color: #ff00cc;
+            box-shadow: 0 0 10px #ff00cc44;
+        }
+
+        .form-control:focus {
+            background: var(--input-bg);
+            color: var(--text-color);
+            border-color: var(--accent);
+            box-shadow: 0 0 15px #b026ff66;
+        }
+
+        .form-text {
+            color: var(--secondary-color);
+            font-size: 13px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        /* =====================================
+           HTML-ВАЛІДАЦІЯ
+           ===================================== */
+
+        .form-control[required]:user-valid {
+            border-color: var(--valid-color);
+            box-shadow: 0 0 10px #00ff9d55;
+        }
+
+        .form-control:user-invalid {
+            border-color: var(--invalid-color);
+            box-shadow: 0 0 10px #ff336655;
+        }
+
+        .validation-error {
+            display: none;
+            color: var(--invalid-color);
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .form-control:user-invalid ~ .validation-error {
+            display: block;
+        }
+
+        /* =====================================
+           ПРАПОРЕЦЬ ЗГОДИ
+           ===================================== */
+
+        .form-check-input {
+            background-color: var(--input-bg);
+            border: 1px solid var(--accent);
+            cursor: pointer;
+        }
+
+        .form-check-input:checked {
+            background-color: #b026ff;
+            border-color: #b026ff;
+            box-shadow: 0 0 10px #b026ff;
+        }
+
+        .form-check-input:user-invalid {
+            border-color: var(--invalid-color);
+            box-shadow: 0 0 10px #ff336655;
+        }
+
+        .form-check-input:user-invalid ~ .validation-error {
+            display: block;
+        }
+
+        .form-check-label {
+            color: var(--secondary-color);
+            cursor: pointer;
+        }
+
+        /* =====================================
+           НЕОНОВА КНОПКА БРОНЮВАННЯ
+           ===================================== */
+
+        .btn-neon {
+            background: linear-gradient(
+                110deg,
+                #a600ff,
+                #e000a8,
+                #0058d6
+            );
+
+            background-size: 200% 200%;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px #ff00cc66;
+            animation: neon-gradient 5s ease infinite;
+            transition: 0.3s;
+        }
+
+        .btn-neon:hover {
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px #ff00cc88;
+        }
+
+        .btn-neon:active {
+            transform: scale(0.98);
+        }
+
+        @keyframes neon-gradient {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* =====================================
+           ПОВІДОМЛЕННЯ ПІСЛЯ БРОНЮВАННЯ
+           ===================================== */
+
+        .booking-message {
+            text-align: center;
+            padding: 35px 20px;
+            background: var(--card-bg);
+            border: 2px solid var(--valid-color);
+            border-radius: 15px;
+            box-shadow: 0 0 25px #00ff9d55;
+            animation: show-message 0.5s ease;
+        }
+
+        .booking-message i {
+            font-size: 65px;
+            color: var(--valid-color);
+            text-shadow: 0 0 15px #00ff9d66;
+        }
+
+        .booking-message h2 {
+            color: var(--valid-color);
+            margin: 20px 0;
+        }
+
+        .booking-message p {
+            color: var(--text-color);
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        @keyframes show-message {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* =====================================
+           КНОПКА ПІДНЯТТЯ ДОГОРИ
+           ===================================== */
+
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+
+            width: 55px;
+            height: 55px;
+
+            display: none;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(
+                135deg,
+                #b026ff,
+                #ff00cc
+            );
+
+            color: #ffffff;
+            border: 2px solid #ff70e8;
+            border-radius: 50%;
+            font-size: 25px;
+            cursor: pointer;
+
+            box-shadow: 0 0 20px #ff00cc88;
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        #scrollTopBtn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px #ff00cc;
+        }
+
+        /* =====================================
+           FOOTER
+           ===================================== */
+
+        footer {
+            background: var(--nav-bg);
+            color: var(--secondary-color);
+            border-top: 1px solid var(--accent);
+        }
+
+        /* =====================================
+           АДАПТИВНІСТЬ
+           ===================================== */
+
+        @media (max-width: 576px) {
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .booking-icon {
+                font-size: 50px;
+            }
+
+            #scrollTopBtn {
+                width: 45px;
+                height: 45px;
+                right: 15px;
+                bottom: 15px;
+                font-size: 20px;
+            }
+
+            .booking-message p {
+                font-size: 17px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================
+     НАВІГАЦІЙНЕ МЕНЮ
+     ===================================== -->
+
+<nav class="navbar">
+    <div class="container d-flex flex-wrap justify-content-between">
+
+        <a class="navbar-brand" href="index.html">
+            <i class="bi bi-cup-hot"></i>
+            Кав’ярня
+        </a>
+
+        <ul class="navbar-nav flex-row flex-wrap gap-3">
+
+            <li class="nav-item">
+                <a class="nav-link" href="index.html">
+                    Головна
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link active"
+                   href="booking.html"
+                   aria-current="page">
+                    Бронювання
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="registration.html">
+                    Реєстрація
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+</nav>
+
+<!-- =====================================
+     КНОПКА ЗМІНИ ТЕМИ
+     ===================================== -->
+
+<div class="container d-flex justify-content-end mt-3">
+
+    <button type="button"
+            id="btnClick"
+            class="btn btn-theme"
+            aria-pressed="false">
+
+        <i class="bi bi-moon-stars"></i>
+        Змінити тему
+
+    </button>
+
+</div>
+
+<!-- =====================================
+     ОСНОВНИЙ КОНТЕНТ
+     ===================================== -->
+
+<main class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8 col-md-10">
+
+            <div class="card">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <!-- Заголовок -->
+                    <div class="text-center mb-4">
+
+                        <i class="bi bi-calendar-check booking-icon"></i>
+
+                        <h1 class="mt-3">
+                            Бронювання столика
+                        </h1>
+
+                        <p class="subtitle">
+                            Забронюйте столик та насолоджуйтеся
+                            ароматною кавою у затишній атмосфері.
+                        </p>
+
+                        <p class="form-text">
+                            Усі поля, крім побажань,
+                            обов’язкові для заповнення.
+                        </p>
+
+                    </div>
+
+                    <!-- =====================================
+                         ФОРМА БРОНЮВАННЯ
+                         ===================================== -->
+
+                    <form id="bookingForm" method="post">
+
+                        <div class="row g-3">
+
+                            <!-- Ім'я -->
+                            <div class="col-12">
+
+                                <label for="name" class="form-label">
+                                    <i class="bi bi-person"></i>
+                                    Ваше ім’я
+                                </label>
+
+                                <input type="text"
+                                       id="name"
+                                       name="name"
+                                       class="form-control"
+                                       placeholder="Введіть ваше ім’я"
+                                       minlength="2"
+                                       maxlength="50"
+                                       pattern="[\p{L}]+(?:['’\-][\p{L}]+)*"
+                                       autocomplete="given-name"
+                                       required>
+
+                                <div class="validation-error">
+                                    Введіть коректне ім’я без цифр,
+                                    мінімум 2 символи.
+                                </div>
+
+                            </div>
+
+                            <!-- Телефон -->
+                            <div class="col-md-6">
+
+                                <label for="phone" class="form-label">
+                                    <i class="bi bi-telephone"></i>
+                                    Номер телефону
+                                </label>
+
+                                <input type="tel"
+                                       id="phone"
+                                       name="phone"
+                                       class="form-control"
+                                       placeholder="+380501234567"
+                                       pattern="\+380[0-9]{9}"
+                                       minlength="13"
+                                       maxlength="13"
+                                       autocomplete="tel"
+                                       required>
+
+                                <div class="form-text">
+                                    Формат: +380501234567
+                                </div>
+
+                                <div class="validation-error">
+                                    Введіть +380 та ще 9 цифр.
+                                </div>
+
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-6">
+
+                                <label for="email" class="form-label">
+                                    <i class="bi bi-envelope"></i>
+                                    Електронна пошта
+                                </label>
+
+                                <input type="email"
+                                       id="email"
+                                       name="email"
+                                       class="form-control"
+                                       placeholder="example@gmail.com"
+                                       maxlength="254"
+                                       autocomplete="email"
+                                       required>
+
+                                <div class="validation-error">
+                                    Введіть коректну електронну адресу.
+                                </div>
+
+                            </div>
+
+                            <!-- Дата -->
+                            <div class="col-md-6">
+
+                                <label for="date" class="form-label">
+                                    <i class="bi bi-calendar-event"></i>
+                                    Дата бронювання
+                                </label>
+
+                                <input type="date"
+                                       id="date"
+                                       name="date"
+                                       class="form-control"
+                                       required>
+
+                                <div class="validation-error">
+                                    Оберіть сьогоднішню або майбутню дату.
+                                </div>
+
+                            </div>
+
+                            <!-- Час -->
+                            <div class="col-md-6">
+
+                                <label for="time" class="form-label">
+                                    <i class="bi bi-clock"></i>
+                                    Час бронювання
+                                </label>
+
+                                <input type="time"
+                                       id="time"
+                                       name="time"
+                                       class="form-control"
+                                       min="08:00"
+                                       max="22:00"
+                                       required>
+
+                                <div class="form-text">
+                                    Графік роботи: 08:00–22:00.
+                                </div>
+
+                                <div class="validation-error">
+                                    Оберіть час з 08:00 до 22:00.
+                                </div>
+
+                            </div>
+
+                            <!-- Кількість гостей -->
+                            <div class="col-12">
+
+                                <label for="guests" class="form-label">
+                                    <i class="bi bi-people"></i>
+                                    Кількість гостей
+                                </label>
+
+                                <input type="number"
+                                       id="guests"
+                                       name="guests"
+                                       class="form-control"
+                                       min="1"
+                                       max="20"
+                                       step="1"
+                                       value="2"
+                                       required>
+
+                                <div class="form-text">
+                                    Від 1 до 20 гостей.
+                                </div>
+
+                                <div class="validation-error">
+                                    Вкажіть ціле число від 1 до 20.
+                                </div>
+
+                            </div>
+
+                            <!-- Побажання -->
+                            <div class="col-12">
+
+                                <label for="wishes" class="form-label">
+                                    <i class="bi bi-chat-dots"></i>
+                                    Ваші побажання
+                                </label>
+
+                                <textarea id="wishes"
+                                          name="wishes"
+                                          class="form-control"
+                                          rows="4"
+                                          maxlength="500"
+                                          placeholder="Наприклад: столик біля вікна"></textarea>
+
+                                <div class="form-text">
+                                    Необов’язкове поле.
+                                    Максимум 500 символів.
+                                </div>
+
+                            </div>
+
+                            <!-- Згода з правилами -->
+                            <div class="col-12 mt-4">
+
+                                <div class="form-check">
+
+                                    <input type="checkbox"
+                                           id="agreement"
+                                           name="agreement"
+                                           value="1"
+                                           class="form-check-input"
+                                           required>
+
+                                    <label for="agreement"
+                                           class="form-check-label">
+                                        Я погоджуюся з правилами
+                                        бронювання та обробкою
+                                        персональних даних.
+                                    </label>
+
+                                    <div class="validation-error">
+                                        Необхідно підтвердити згоду.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Кнопка бронювання -->
+                            <div class="col-12 d-grid mt-4">
+
+                                <button type="submit"
+                                        class="btn btn-neon">
+
+                                    <i class="bi bi-calendar-check"></i>
+                                    Забронювати столик
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                    <!-- =====================================
+                         ПОВІДОМЛЕННЯ ПІСЛЯ БРОНЮВАННЯ
+                         ===================================== -->
+
+                    <div id="bookingMessage"
+                         class="booking-message d-none"
+                         role="status">
+
+                        <i class="bi bi-check-circle"></i>
+
+                        <h2>Дякуємо за бронювання!</h2>
+
+                        <!-- JavaScript вставляє сюди ім'я та дату -->
+                        <p id="bookingMessageText"></p>
+
+                        <div class="form-text mb-3">
+                            Це демонстраційне бронювання.
+                        </div>
+
+                        <div class="d-flex flex-wrap
+                                    justify-content-center gap-3">
+
+                            <a href="index.html"
+                               class="btn btn-neon">
+
+                                <i class="bi bi-house"></i>
+                                На головну
+
+                            </a>
+
+                            <button type="button"
+                                    id="newBookingBtn"
+                                    class="btn btn-theme">
+
+                                Нове бронювання
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- =====================================
+     КНОПКА ПІДНЯТТЯ ДОГОРИ
+     ===================================== -->
+
+<button type="button"
+        id="scrollTopBtn"
+        title="Піднятися догори"
+        aria-label="Піднятися догори">
+
+    <i class="bi bi-arrow-up"></i>
+
+</button>
+
+<!-- =====================================
+     FOOTER
+     ===================================== -->
+
+<footer class="text-center py-4">
+
+    <p class="mb-0">
+        <i class="bi bi-cup-hot"></i>
+        Кав’ярня. Усі права захищені.
+    </p>
+
+</footer>
+
+<!-- =====================================
+     JAVASCRIPT
+     ===================================== -->
+
+<script>
+
+    // =====================================
+    // 1. ПЕРЕМИКАННЯ ТЕМИ
+    // =====================================
+
+    const btn = document.querySelector('#btnClick');
+
+    // Відновлюємо збережену тему
+    if (localStorage.getItem("theme") === "dark") {
+
+        document.body.classList.add("dark");
+
+    }
+
+    btn.setAttribute(
+        "aria-pressed",
+        document.body.classList.contains("dark")
+    );
+
+    // Натискання кнопки зміни теми
+    btn.addEventListener("click", function() {
+
+        document.body.classList.toggle("dark");
+
+        const isDark =
+            document.body.classList.contains("dark");
+
+        // Зберігаємо вибрану тему
+        localStorage.setItem(
+            "theme",
+            isDark ? "dark" : "light"
+        );
+
+        btn.setAttribute("aria-pressed", isDark);
+
+    });
+
+
+    // =====================================
+    // 2. ОБМЕЖЕННЯ ДАТИ БРОНЮВАННЯ
+    // =====================================
+
+    const dateInput = document.querySelector('#date');
+
+    function setMinDate() {
+
+        const today = new Date();
+
+        const year = today.getFullYear();
+
+        const month = String(
+            today.getMonth() + 1
+        ).padStart(2, "0");
+
+        const day = String(
+            today.getDate()
+        ).padStart(2, "0");
+
+        // Формуємо сьогоднішню дату
+        const currentDate = `${year}-${month}-${day}`;
+
+        // Забороняємо вибирати минулі дати
+        dateInput.min = currentDate;
+
+    }
+
+    setMinDate();
+
+
+    // =====================================
+    // 3. ПОВІДОМЛЕННЯ ПІСЛЯ БРОНЮВАННЯ
+    // =====================================
+
+    const bookingForm =
+        document.querySelector('#bookingForm');
+
+    const bookingMessage =
+        document.querySelector('#bookingMessage');
+
+    const bookingMessageText =
+        document.querySelector('#bookingMessageText');
+
+    function showBookingMessage(event) {
+
+        // Скасовуємо стандартне надсилання форми
+        event.preventDefault();
+
+        // Оновлюємо мінімальну дату
+        setMinDate();
+
+        // Перевіряємо коректність полів
+        if (!bookingForm.reportValidity()) {
+
+            return;
+
+        }
+
+        // Отримуємо ім'я користувача
+        const name =
+            document.querySelector('#name').value.trim();
+
+        // Отримуємо дату бронювання
+        const date = dateInput.value;
+
+        // Перетворюємо YYYY-MM-DD на DD.MM.YYYY
+        const formattedDate =
+            date.split('-').reverse().join('.');
+
+        // Формуємо персоналізоване повідомлення
+        bookingMessageText.textContent =
+            `Дякуємо, ${name}! Чекаємо на вас ${formattedDate}.`;
+
+        // Приховуємо форму
+        bookingForm.classList.add("d-none");
+
+        // Показуємо повідомлення
+        bookingMessage.classList.remove("d-none");
+
+        // Очищаємо поля форми
+        bookingForm.reset();
+
+        // Прокручуємо сторінку догори
+        scrollToTop();
+
+    }
+
+    // Викликаємо функцію при надсиланні форми
+    bookingForm.addEventListener(
+        "submit",
+        showBookingMessage
+    );
+
+
+    // =====================================
+    // 4. НОВЕ БРОНЮВАННЯ
+    // =====================================
+
+    const newBookingBtn =
+        document.querySelector('#newBookingBtn');
+
+    newBookingBtn.addEventListener("click", function() {
+
+        // Приховуємо повідомлення
+        bookingMessage.classList.add("d-none");
+
+        // Повертаємо форму
+        bookingForm.classList.remove("d-none");
+
+        // Оновлюємо мінімальну дату
+        setMinDate();
+
+        // Переміщуємо фокус на поле імені
+        document.querySelector('#name').focus();
+
+    });
+
+
+    // =====================================
+    // 5. КНОПКА ПІДНЯТТЯ ДОГОРИ
+    // =====================================
+
+    const scrollTopBtn =
+        document.querySelector('#scrollTopBtn');
+
+    function updateScrollButton() {
+
+        // Якщо прокручено більше 200 пікселів
+        if (window.scrollY > 200) {
+
+            scrollTopBtn.style.display = "flex";
+
+        } else {
+
+            scrollTopBtn.style.display = "none";
+
+        }
+
+    }
+
+    // Відстежуємо прокручування сторінки
+    window.addEventListener(
+        "scroll",
+        updateScrollButton
+    );
+
+    updateScrollButton();
+
+    // Функція плавного підняття догори
+    function scrollToTop() {
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: reducedMotion ? "auto" : "smooth"
+
+        });
+
+    }
+
+    // Натискання кнопки підняття догори
+    scrollTopBtn.addEventListener(
+        "click",
+        scrollToTop
+    );
+
+</script>
+
+</body>
+</html>
