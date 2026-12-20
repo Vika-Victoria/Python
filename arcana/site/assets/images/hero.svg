@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" role="img" aria-label="Карти Таро і кристали у сріблястому сяйві">
+<defs>
+ <linearGradient id="card" x2="1" y2="1"><stop stop-color="#655572"/><stop offset=".5" stop-color="#3f354b"/><stop offset="1" stop-color="#78536b"/></linearGradient>
+ <linearGradient id="paper" x2=".85" y2="1"><stop stop-color="#faf7ef"/><stop offset=".55" stop-color="#d6d6e6"/><stop offset="1" stop-color="#a4a9c6"/></linearGradient>
+ <linearGradient id="gem" x2="1" y2=".8"><stop stop-color="#f2f5ff"/><stop offset=".4" stop-color="#8aacCA"/><stop offset="1" stop-color="#596888"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#c6c9dd" stop-opacity="0"/></radialGradient>
+ <g id="star" fill="#819cac"><path d="M0 -9 Q1 -1 9 0 Q1 1 0 9 Q-1 1 -9 0 Q-1 -1 0 -9Z"/></g>
+ <g id="crystal"><path d="M0 0 -22 34 -17 113 10 127 31 103 25 32Z" fill="url(#gem)" stroke="#657894" stroke-width="1.5"/><path d="M0 0 5 42 25 32 10 127 5 42 -22 34 -17 113 5 42" fill="none" stroke="#e8edf4" stroke-width="1.7"/><path d="M5 42 10 127 31 103 25 32Z" fill="#819cac" opacity=".55"/><path d="M-13 48 -10 98" stroke="#fff" opacity=".65" stroke-width="3"/></g>
+</defs>
+<ellipse cx="330" cy="247" rx="308" ry="234" fill="url(#halo)"/>
+<g fill="none" stroke="#819cac" opacity=".48"><circle cx="325" cy="238" r="183"/><circle cx="325" cy="238" r="169"/><ellipse cx="325" cy="238" rx="221" ry="105" transform="rotate(-24 325 238)"/><path d="M105 238H545M325 40V427" stroke-dasharray="3 7"/></g>
+<g transform="translate(197 91) rotate(-18 91 146)">
+ <rect x="5" y="9" width="182" height="288" rx="12" fill="#3f354b" opacity=".18"/>
+ <rect width="182" height="288" rx="12" fill="url(#card)" stroke="#b4a9bc" stroke-width="3"/>
+ <rect x="10" y="10" width="162" height="268" rx="7" fill="none" stroke="#c6c9dd"/>
+ <path d="M91 30 151 144 91 258 31 144Z M91 45 138 144 91 243 44 144Z" fill="none" stroke="#c6c9dd"/>
+ <circle cx="91" cy="144" r="40" fill="none" stroke="#c6c9dd"/><circle cx="91" cy="144" r="29" fill="none" stroke="#c6c9dd"/>
+ <path d="M91 108 98 137 127 144 98 151 91 180 84 151 55 144 84 137Z" fill="#c6c9dd"/>
+ <g fill="#c6c9dd"><circle cx="91" cy="65" r="3"/><circle cx="91" cy="223" r="3"/></g>
+</g>
+<g transform="translate(291 64) rotate(12 95 150)">
+ <rect x="6" y="10" width="190" height="300" rx="13" fill="#3f354b" opacity=".2"/>
+ <rect width="190" height="300" rx="13" fill="url(#paper)" stroke="#7b718d" stroke-width="2.5"/>
+ <rect x="10" y="10" width="170" height="280" rx="7" fill="none" stroke="#655572"/>
+ <path d="M20 36H170V257H20Z" fill="#8aacCA" opacity=".4" stroke="#655572"/>
+ <circle cx="95" cy="121" r="57" fill="#c6c9dd" stroke="#655572"/>
+ <circle cx="95" cy="121" r="48" fill="none" stroke="#819cac"/>
+ <path d="M108 72 A49 49 0 1 0 133 153 A45 45 0 0 1 108 72Z" fill="#8d1f31" stroke="#655572"/>
+ <path d="M20 220 52 179 78 211 109 168 170 218 V257 H20Z" fill="#819cac" stroke="#655572"/>
+ <path d="M20 239 63 209 92 231 128 197 170 235 V257 H20Z" fill="#655572"/>
+ <g fill="#655572" font-family="Georgia,serif" text-anchor="middle"><text x="95" y="28" font-size="13">XVIII</text><text x="95" y="278" font-size="14" letter-spacing="2">МІСЯЦЬ</text></g>
+ <g fill="#e8edf4"><path d="M48 91 50 98 57 100 50 102 48 109 46 102 39 100 46 98Z"/><path d="M145 141 147 147 153 149 147 151 145 157 143 151 137 149 143 147Z"/></g>
+</g>
+<g transform="translate(405 300) rotate(22) scale(.85)"><use href="#crystal"/></g>
+<g transform="translate(485 279) rotate(12) scale(1.03)"><use href="#crystal"/></g>
+<g transform="translate(517 331) rotate(37) scale(.72)"><use href="#crystal"/></g>
+<g transform="translate(454 352) rotate(-14) scale(.66)"><use href="#crystal"/></g>
+<g opacity=".9"><use href="#star" x="128" y="127"/><use href="#star" x="531" y="135"/><use href="#star" x="154" y="311"/><use href="#star" x="558" y="252"/><use href="#star" x="260" y="403"/><use href="#star" x="402" y="37"/></g>
+</svg>

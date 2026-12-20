@@ -1,0 +1,7 @@
+:root {
+ --ink:#3f354b; --lavender:#c6c9dd; --blue:#8aacca; --carmine:#8d1f31;
+ --silver:#819cac; --background:#e8edf4; --white:#fff;
+ --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+ --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+ --radius:16px; --shadow:0 14px 34px #3f354b24; --line:#c6c9dd;
+}
